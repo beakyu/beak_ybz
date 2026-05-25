@@ -1,0 +1,22 @@
+# ====================================================
+# move_base 节点通用配置
+# ====================================================
+
+# 🌟 核心：禁用原地旋转
+# 对于三轮/阿克曼车体，必须设为 false，否则机器人卡住时会尝试原地打转
+clearing_rotation_allowed: false 
+
+# 🌟 核心：自定义恢复行为（只保留清除地图，删掉 rotate_recovery）
+recovery_behaviors:
+  - name: 'conservative_reset'
+    type: 'clear_costmap_recovery/ClearCostmapRecovery'
+  - name: 'aggressive_reset'
+    type: 'clear_costmap_recovery/ClearCostmapRecovery'
+
+# 控制频率（建议与驱动频率一致）
+controller_frequency: 20.0
+planner_patience: 5.0
+controller_patience: 15.0
+
+# 允许在规划失败时尝试清理地图
+recovery_behavior_enabled: true

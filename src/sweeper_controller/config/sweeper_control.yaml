@@ -1,0 +1,25 @@
+# 这里的命名空间必须与 launch 文件中的调用一致
+sweeper_controller:
+  type: "sweeper_controller/SweeperController"
+  
+  # 关节名称（必须严格匹配你的 Xacro）
+  steering_joint: "front_steer_joint"
+  left_wheel: "rear_left_wheel_joint"
+  right_wheel: "rear_right_wheel_joint"
+  
+  # 物理参数（依据你的 Xacro 设定）
+  wheelbase: 0.9          # 轴距
+  wheel_radius: 0.15      # 轮径
+  wheel_separation: 0.8   # 轮距（后轮间距）
+  
+  /gazebo_ros_control/pid_gains:
+  rear_left_wheel_joint: {p: 100.0, i: 0.01, d: 10.0}
+  rear_right_wheel_joint: {p: 100.0, i: 0.01, d: 10.0}
+  front_steer_joint: {p: 500.0, i: 1.0, d: 10.0}
+
+joint_state_controller:
+  type: "joint_state_controller/JointStateController"
+  publish_rate: 50
+  # 可以在这里增加一些安全限制
+  linear_max_speed: 1.0   # m/s
+  angular_max_speed: 0.8  # rad/s

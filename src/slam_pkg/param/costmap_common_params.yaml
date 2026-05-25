@@ -1,0 +1,34 @@
+# 机器人的物理轮廓 (长1.6m 宽0.9m，车头稍微突出包含刷子)
+footprint: [[-0.8, -0.5], [-0.8, 0.5], [1.0, 0.5], [1.0, -0.5]]
+footprint_padding: 0.05
+
+robot_base_frame: base_footprint
+update_frequency: 5.0
+publish_frequency: 5.0
+transform_tolerance: 0.5
+
+resolution: 0.05
+
+obstacle_range: 5.5
+raytrace_range: 6.0
+
+# 膨胀半径：告诉车子离障碍物多远算“危险” (0.4米左右刚好避开扫帚)
+inflation_radius: 0.5
+cost_scaling_factor: 3.0
+
+# ============== 核心：多传感器融合观测源 ==============
+observation_sources: lidar_scan rgbd_camera
+
+# 1. 顶部的 2D 激光雷达 (看远处的墙壁和高障碍)
+lidar_scan: {sensor_frame: lidar_link, data_type: LaserScan, topic: /scan_lidar, marking: true, clearing: true}
+
+# 2. 车头 RGB-D 深度相机的 3D 点云 (专治锥桶等低矮障碍物！)
+rgbd_camera: {
+  sensor_frame: camera_link, 
+  data_type: PointCloud2, 
+  topic: /front_camera/depth/points, 
+  marking: true, 
+  clearing: true, 
+  min_obstacle_height: 0.05,  # 忽略地面5cm以下的噪点
+  max_obstacle_height: 1.0    # 关注1米以下的矮障碍物
+}

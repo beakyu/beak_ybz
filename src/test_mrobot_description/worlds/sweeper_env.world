@@ -1,0 +1,141 @@
+<?xml version="1.0" ?>
+<sdf version='1.4'>
+  <world name='default'>
+    
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 -0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>0 -35 25 0 0.5 1.57</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <physics type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <gravity>0 0 -9.8</gravity>
+    </physics>
+
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry></collision>
+        <visual name='visual'><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+    </model>
+
+    <model name='custom_asphalt_plane'>
+      <static>1</static>
+      <pose>0 0 0.01 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'><geometry><box><size>50 50 0.1</size></box></geometry><surface><friction><ode><mu>100</mu><mu2>50</mu2></ode></friction></surface></collision>
+        <visual name='visual'><geometry><box><size>50 50 0.1</size></box></geometry><material><script><uri>model://asphalt_plane/materials/scripts</uri><uri>model://asphalt_plane/materials/textures</uri><name>vrc/asphalt</name></script></material></visual>
+      </link>
+    </model>
+
+    <model name='building_structure'>
+      <static>1</static>
+      <pose>0 0 0 0 0 0</pose> 
+
+      <link name='wall_north'>
+        <collision name='col'><pose>0 25 1 0 0 0</pose><geometry><box><size>50 0.5 2</size></box></geometry></collision>
+        <visual name='vis'><pose>0 25 1 0 0 0</pose><geometry><box><size>50 0.5 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+      <link name='wall_east'>
+        <collision name='col'><pose>25 0 1 0 0 0</pose><geometry><box><size>0.5 50 2</size></box></geometry></collision>
+        <visual name='vis'><pose>25 0 1 0 0 0</pose><geometry><box><size>0.5 50 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+      <link name='wall_west'>
+        <collision name='col'><pose>-25 0 1 0 0 0</pose><geometry><box><size>0.5 50 2</size></box></geometry></collision>
+        <visual name='vis'><pose>-25 0 1 0 0 0</pose><geometry><box><size>0.5 50 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+      <link name='wall_south_left'>
+        <collision name='col'><pose>-15 -25 1 0 0 0</pose><geometry><box><size>20 0.5 2</size></box></geometry></collision>
+        <visual name='vis'><pose>-15 -25 1 0 0 0</pose><geometry><box><size>20 0.5 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+      <link name='wall_south_right'>
+        <collision name='col'><pose>15 -25 1 0 0 0</pose><geometry><box><size>20 0.5 2</size></box></geometry></collision>
+        <visual name='vis'><pose>15 -25 1 0 0 0</pose><geometry><box><size>20 0.5 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+
+      <link name='corridor_left_top_1'>
+        <collision name='col'><pose>-5 9 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry></collision>
+        <visual name='vis'><pose>-5 9 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+      <link name='corridor_left_top_2'>
+        <collision name='col'><pose>-5 21 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry></collision>
+        <visual name='vis'><pose>-5 21 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+
+      <link name='corridor_left_bottom_1'>
+        <collision name='col'><pose>-5 -9 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry></collision>
+        <visual name='vis'><pose>-5 -9 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+      <link name='corridor_left_bottom_2'>
+        <collision name='col'><pose>-5 -21 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry></collision>
+        <visual name='vis'><pose>-5 -21 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+
+      <link name='corridor_right_top_1'>
+        <collision name='col'><pose>5 9 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry></collision>
+        <visual name='vis'><pose>5 9 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+      <link name='corridor_right_top_2'>
+        <collision name='col'><pose>5 21 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry></collision>
+        <visual name='vis'><pose>5 21 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+
+      <link name='corridor_right_bottom_1'>
+        <collision name='col'><pose>5 -9 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry></collision>
+        <visual name='vis'><pose>5 -9 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+      <link name='corridor_right_bottom_2'>
+        <collision name='col'><pose>5 -21 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry></collision>
+        <visual name='vis'><pose>5 -21 1 0 0 0</pose><geometry><box><size>0.5 8 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+
+      <link name='divider_left'>
+        <collision name='col'><pose>-15 5 1 0 0 0</pose><geometry><box><size>20 0.5 2</size></box></geometry></collision>
+        <visual name='vis'><pose>-15 5 1 0 0 0</pose><geometry><box><size>20 0.5 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+      <link name='divider_right'>
+        <collision name='col'><pose>15 5 1 0 0 0</pose><geometry><box><size>20 0.5 2</size></box></geometry></collision>
+        <visual name='vis'><pose>15 5 1 0 0 0</pose><geometry><box><size>20 0.5 2</size></box></geometry><material><script><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+    </model>
+
+    <include><name>lamp_post_1</name><uri>model://lamp_post</uri><pose>0 15 0 0 0 0</pose></include>
+   
+    <include><name>static_pedestrian</name><uri>model://person_standing</uri><pose>2 -10 0 0 0 1.0</pose></include>
+
+    <include><name>cone_1</name><uri>model://construction_cone</uri><pose>-3 -23 0 0 0 0</pose></include>
+    <include><name>cone_2</name><uri>model://construction_cone</uri><pose>3 -23 0 0 0 0</pose></include>
+
+    <include><name>parked_pickup</name><uri>model://pickup</uri><pose>-15 15 0 0 0 1.57</pose></include>
+
+    <include><name>dumpster_1</name><uri>model://dumpster</uri><pose>-20 -5 0 0 0 0</pose></include>
+    <include><name>dumpster_2</name><uri>model://dumpster</uri><pose>-10 -20 0 0 0 1.57</pose></include>
+    <include><name>barrier_1</name><uri>model://jersey_barrier</uri><pose>-15 -10 0 0 0 0</pose></include>
+
+    <include><name>parked_suv</name><uri>model://suv</uri><pose>15 18 0 0 0 -1.57</pose></include>
+    <include><name>barrel_1</name><uri>model://construction_barrel</uri><pose>8 10 0 0 0 0</pose></include>
+
+    <include><name>fire_hydrant_1</name><uri>model://fire_hydrant</uri><pose>20 -10 0 0 0 0</pose></include>
+    <include><name>barrier_2</name><uri>model://jersey_barrier</uri><pose>12 -18 0 0 0 1.57</pose></include>
+
+  </world>
+</sdf>

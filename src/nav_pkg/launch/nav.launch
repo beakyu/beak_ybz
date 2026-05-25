@@ -1,0 +1,47 @@
+<launch>
+    <param name="/use_sim_time" value="true" />
+
+    <param name="robot_description" command="$(find xacro)/xacro $(find test_mrobot_description)/urdf/test_mrobot_chassis.xacro" />
+
+    <node pkg="map_server" type="map_server" name="map_server" args="$(find slam_pkg)/maps/my_factory_map.yaml" />
+
+    <node pkg="amcl" type="amcl" name="amcl" output="screen" respawn="true">
+        <param name="base_frame_id" value="base_footprint"/>
+        <param name="odom_frame_id" value="odom"/>
+        <param name="global_frame_id" value="map"/>
+        
+        <param name="initial_pose_x" value="0"/>
+        <param name="initial_pose_y" value="0"/>
+        <param name="initial_pose_a" value="0"/>
+        <param name="initial_cov_xx" value="1.0"/> 
+        <param name="initial_cov_yy" value="1.0"/> 
+        <param name="initial_cov_aa" value="0.5"/> 
+        <param name="update_min_d" value="0.05"/>   
+        <param name="update_min_a" value="0.1"/>   
+        <param name="resample_interval" value="1"/> 
+        <param name="max_particles" value="2000"/>
+        <param name="transform_tolerance" value="0.2"/> 
+
+        <param name="laser_z_hit" value="0.9"/>
+        <param name="laser_sigma_hit" value="0.1"/>
+        <param name="laser_model_type" value="likelihood_field"/>
+        
+        <remap from="scan" to="/scan_lidar"/>
+    </node>
+
+    <node pkg="move_base" type="move_base" name="move_base" output="screen">
+        <rosparam file="$(find nav_pkg)/param/costmap_common_params.yaml" command="load" ns="global_costmap" />
+        <rosparam file="$(find nav_pkg)/param/costmap_common_params.yaml" command="load" ns="local_costmap" />
+        <rosparam file="$(find nav_pkg)/param/global_costmap_params.yaml" command="load" />
+        <rosparam file="$(find nav_pkg)/param/local_costmap_params.yaml" command="load" />
+        
+        <param name="controller_frequency" value="10.0" />
+        <param name="base_global_planner" value="global_planner/GlobalPlanner" />
+        <param name="base_local_planner" value="teb_local_planner/TebLocalPlannerROS" />
+        
+        <rosparam file="$(find nav_pkg)/param/teb_local_planner_params.yaml" command="load" />
+        </node>
+
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(find nav_pkg)/rviz/map_tool.rviz" />
+    <node pkg="waterplus_map_tools" type="wp_manager" name="wp_manager" output="screen"/>
+</launch>

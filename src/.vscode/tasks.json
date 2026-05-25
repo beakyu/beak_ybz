@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "catkin_make",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd .. && catkin_make"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    }
+  ]
+}

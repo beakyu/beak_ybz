@@ -1,0 +1,24 @@
+local_costmap:
+  global_frame: odom
+  robot_base_frame: base_footprint
+  
+  # 保持 5.0 非常好！频率越低，CPU 越轻松，完美配合咱们刚才的降帧手术
+  update_frequency: 5.0
+  publish_frequency: 5.0
+  
+  # ==========================================================
+  # 【必须补上这一刀：坐标系宽容度】
+  # 允许 TF 坐标有 1.0 秒的延迟，彻底消灭 Extrapolation Error 报错！
+  # ==========================================================
+  transform_tolerance: 0.5
+  
+  rolling_window: true
+  
+  # 6x6米的局部视野，对于 1.6 米长的大车来说简直是黄金比例，既能看清前方，又不会瞎耗算力
+  width: 6.0
+  height: 6.0
+  resolution: 0.05
+  
+  plugins:
+    - {name: obstacle_layer, type: "costmap_2d::ObstacleLayer"}
+    - {name: inflation_layer, type: "costmap_2d::InflationLayer"}

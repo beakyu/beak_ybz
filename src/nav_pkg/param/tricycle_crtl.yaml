@@ -1,0 +1,30 @@
+# 1. 关节状态控制器（必须添加，否则找不到类型）
+joint_state_controller:
+  type: "joint_state_controller/JointStateController"
+  publish_rate: 50
+
+# 2. 三轮车动力学控制器
+industrial_sweeper_controller:
+  type: "tricycle_controller/TricycleController"
+  
+  # 关节名称匹配 Xacro
+  steering_joint: "front_steer_joint"
+  rear_wheel: ["rear_left_wheel_joint", "rear_right_wheel_joint"]
+  
+  # 物理参数
+  wheel_radius: 0.15
+  wheel_separation: 0.8
+  wheel_base: 0.9
+  
+  # 里程计发布（解决建图乱的关键）
+  publish_rate: 50.0
+  enable_odom_tf: true
+  odom_frame_id: odom
+  base_frame_id: base_footprint
+
+# 3. 解决 PID 报错（消除控制台红字）
+gazebo_ros_control:
+  pid_gains:
+    front_steer_joint: {p: 100.0, i: 0.01, d: 10.0}
+    rear_left_wheel_joint: {p: 10.0, i: 0.1, d: 1.0}
+    rear_right_wheel_joint: {p: 10.0, i: 0.1, d: 1.0}

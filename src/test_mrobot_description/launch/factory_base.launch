@@ -1,0 +1,28 @@
+<launch>
+    <param name="/use_sim_time" value="true" />
+
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find test_mrobot_description)/worlds/factory_v2.world"/>
+        <arg name="paused" value="false"/>
+        <arg name="use_sim_time" value="true"/>
+        <arg name="gui" value="true"/>
+    </include>
+
+    <param name="robot_description" command="$(find xacro)/xacro $(find test_mrobot_description)/urdf/test_mrobot_chassis.xacro" />
+
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+          args="-urdf -model industrial_sweeper_pro -param robot_description -x 0 -y -5 -z 0.05"/>
+
+    <rosparam file="$(find test_mrobot_description)/config/drive_controllers.yaml" command="load"/>
+
+    <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen"
+          args="joint_state_controller front_steer_position_controller rear_left_wheel_velocity_controller rear_right_wheel_velocity_controller"/>
+
+    <node pkg="test_mrobot_description" type="my_tricycle_driver.py" name="my_tricycle_driver" output="screen">
+    </node>
+
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+        <param name="publish_frequency" type="double" value="30.0" />
+    </node>
+
+</launch>

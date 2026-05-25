@@ -1,0 +1,29 @@
+GlobalPlanner:
+  allow_unknown: true
+  default_tolerance: 0.5
+  use_dijkstra: true      # Dijkstra 比 A* 在复杂工厂环境下更稳
+  use_grid_path: false    # 🌟 设为 false，使用梯度下降法让路径更圆滑
+  old_navfn_behavior: false
+  
+  # 🌟 核心：路径平滑滤波
+  orientation_filter: 1      # 1: 基于路径方向自动计算朝向
+  orientation_window_size: 10 # 窗口越大，掉头处的路径越圆润
+  allow_unknown: false
+  default_tolerance: 0.2
+  visualize_potential: false
+  
+  # ====================================================
+  # 1. 算法核心 (抛弃折线，拥抱平滑曲线)
+  # ====================================================
+  use_dijkstra: true         # 使用 Dijkstra 算法寻找最短路径
+  use_quadratic: true        # 【极其关键】启用二次方平滑！让锯齿状的折线变成平滑的贝塞尔曲线
+  use_grid_path: false       # 【极其关键】严禁沿着像素网格的边界走！允许路线斜穿网格，这样才能切弯
+  old_navfn_behavior: false  # 彻底抛弃旧版老爷爷的坏习惯
+
+  # ====================================================
+  # 2. 运动学朝向推演 (治愈倒车魔咒的终极神药)
+  # ====================================================
+  # 0=None, 1=Forward, 2=Interpolate, 3=ForwardThenInterpolate, 4=Backward
+  # 【改为 1 (Forward)】：大脑在画完粉色曲线后，会自动沿着曲线的切线方向，给每一个途径点都加上一个“车头朝前的箭头”！
+  orientation_mode: 1        
+  orientation_window_size: 1

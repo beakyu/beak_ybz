@@ -1,0 +1,24 @@
+DWAPlannerROS:
+  # 速度限制 (工业清扫车速度不宜过快)
+  max_vel_x: 0.8
+  min_vel_x: -0.2
+  max_vel_y: 0.0
+  min_vel_y: 0.0
+  max_vel_trans: 0.8
+  min_vel_trans: 0.1
+  max_vel_theta: 1.0
+  min_vel_theta: 0.2
+
+  # 加速度限制
+  acc_lim_x: 1.5
+  acc_lim_y: 0.0
+  acc_lim_theta: 2.0
+
+  # 目标容忍度 (离目标点多近算到达)
+  yaw_goal_tolerance: 0.1
+  xy_goal_tolerance: 0.2
+
+  # 前向模拟 (算法预测未来轨迹的长度)
+  sim_time: 2.0
+  vx_samples: 10
+  vtheta_samples: 20

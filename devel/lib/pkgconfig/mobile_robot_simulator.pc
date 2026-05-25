@@ -1,0 +1,8 @@
+prefix=/home/lda/catkin_ws/devel
+
+Name: mobile_robot_simulator
+Description: Description of mobile_robot_simulator
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

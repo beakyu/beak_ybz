@@ -1,0 +1,9 @@
+<library path="lib/libsweeper_controller">
+  <class name="sweeper_controller/SweeperController" 
+         type="sweeper_controller::SweeperController" 
+         base_class_type="controller_interface::ControllerBase">
+    <description>
+      Industrial Sweeper Tricycle Controller with Electronic Differential.
+    </description>
+  </class>
+</library>

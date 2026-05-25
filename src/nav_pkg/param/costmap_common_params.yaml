@@ -1,0 +1,53 @@
+# ==========================================================
+# 1. 物理尺寸与基本设置
+# ==========================================================
+# 1.8m x 1.0m 真实脚印
+footprint: [[-0.85, -0.5], [-0.85, 0.5], [0.95, 0.5], [0.95, -0.5]]
+footprint_padding: 0.01 # 🌟 保持极小，给掉头留出物理余量
+
+robot_base_frame: base_footprint
+transform_tolerance: 1.0 # 🌟 增加容忍度，配合 EKF 过滤微小抖动
+resolution: 0.05
+
+# ==========================================================
+# 2. 障碍物层 (Obstacle Layer) - 双视角融合
+# ==========================================================
+obstacle_range: 5.0
+raytrace_range: 6.0
+
+observation_sources: lidar_scan depth_camera
+
+# 1. 车顶激光雷达 (大范围轮廓)
+lidar_scan:
+  data_type: LaserScan
+  topic: /scan_lidar
+  sensor_frame: lidar_link
+  marking: true
+  clearing: true
+  min_obstacle_height: 0.15
+  max_obstacle_height: 1.5
+  obstacle_range: 5.0
+  raytrace_range: 6.0
+
+# 2. RGB-D 前视相机 (近距离防盲区)
+depth_camera:
+  data_type: PointCloud2
+  topic: /front_camera/depth/points      
+  sensor_frame: camera_optical_frame     
+  marking: true
+  clearing: true
+  min_obstacle_height: 0.20 # 🌟 略微调高，防止车辆低头(转弯惯性)时把地面当墙
+  max_obstacle_height: 1.5               
+  obstacle_range: 2.5       # 🌟 缩小范围，相机只管近处，远处交给雷达，减轻 P720 算力
+  raytrace_range: 3.0
+
+# ==========================================================
+# 3. 膨胀层 (Inflation Layer) - 解决掉头难的核心
+# ==========================================================
+# 🌟 这里的逻辑是：让障碍物边缘的代价“陡峭”掉落，而不是平缓散开
+# 这样规划器会发现：虽然离墙近，但只要不撞上，代价就没那么高
+inflation_radius: 0.55     # 🌟 核心：设为比车宽半径(0.5m)略大一点点。
+                           # 如果设得太大（如0.8），车子在3米宽的走廊里根本没法掉头。
+
+cost_scaling_factor: 10.0  # 🌟 核心：调大这个值（原为3.0）。
+                           # 值越大，代价随距离下降得越快，机器人更愿意贴着障碍物边缘“蹭”过去掉头。

@@ -1,0 +1,45 @@
+<launch>
+    <param name="/use_sim_time" value="true" />
+
+    <node pkg="map_server" type="map_server" name="map_server" args="$(find slam_pkg)/maps/my_factory_map2.yaml" />
+
+    <node pkg="robot_localization" type="ekf_localization_node" name="ekf_se" clear_params="true">
+        <rosparam command="load" file="$(find nav_pkg)/config/ekf.yaml" />
+    </node>
+
+    <node pkg="amcl" type="amcl" name="amcl" output="screen">
+        <remap from="scan" to="/scan_lidar"/>
+        <param name="base_frame_id" value="base_footprint"/>
+        <param name="odom_frame_id" value="odom"/>
+     
+        <param name="update_min_d" value="0.08"/>  
+        <param name="update_min_a" value="0.08"/>  
+        <param name="transform_tolerance" value="0.6"/>
+
+        <param name="initial_pose_x" value="0.0"/>
+        <param name="initial_pose_y" value="-5.0"/>
+        <param name="initial_pose_a" value="0.0"/>
+        
+        <param name="min_particles" value="1000"/>
+        <param name="max_particles" value="4000"/> <param name="gui_publish_rate" value="5.0"/> <param name="laser_model_type" value="likelihood_field"/>
+        <param name="laser_z_hit" value="0.90"/>      <param name="laser_z_rand" value="0.05"/>     <param name="laser_likelihood_max_dist" value="2.0"/>
+        
+        <param name="do_beamskip" value="true"/>
+        <param name="beam_skip_distance" value="0.5"/>
+    </node>
+
+    <node pkg="move_base" type="move_base" name="move_base" output="screen">
+        <rosparam file="$(find nav_pkg)/param/costmap_common_params.yaml" command="load" ns="global_costmap" />
+        <rosparam file="$(find nav_pkg)/param/costmap_common_params.yaml" command="load" ns="local_costmap" />
+        <rosparam file="$(find nav_pkg)/param/global_costmap_params.yaml" command="load" />
+        <rosparam file="$(find nav_pkg)/param/local_costmap_params.yaml" command="load" />
+        <rosparam file="$(find nav_pkg)/param/teb_local_planner_params.yaml" command="load" />
+        
+        <param name="base_global_planner" value="global_planner/GlobalPlanner" />
+        <param name="base_local_planner" value="teb_local_planner/TebLocalPlannerROS" />
+        
+        <rosparam file="$(find nav_pkg)/param/move_base_params.yaml" command="load" />
+    </node>
+
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(find nav_pkg)/rviz/nav.rviz" />
+</launch>

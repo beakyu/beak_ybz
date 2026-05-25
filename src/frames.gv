@@ -1,0 +1,28 @@
+digraph G {
+"base_footprint" -> "chassis"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"odom" -> "base_footprint"[label="Broadcaster: /my_tricycle_driver\nAverage rate: 20.211 Hz\nMost recent transform: 1305.850 ( 0.050 sec old)\nBuffer length: 4.750 sec\n"];
+"chassis" -> "camera_link"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"camera_link" -> "camera_optical_frame"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "front_bumper_link"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "imu_link"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "left_mirror"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "left_sonar_link"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "lidar_link"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "rear_sonar_link"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "right_mirror"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "right_sonar_link"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "roof_system"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "steering_column"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 1305.900 sec old)\nBuffer length: 0.000 sec\n"];
+"chassis" -> "front_steer_link"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.207 Hz\nMost recent transform: 1305.894 ( 0.006 sec old)\nBuffer length: 4.840 sec\n"];
+"chassis" -> "rear_left_wheel"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.207 Hz\nMost recent transform: 1305.894 ( 0.006 sec old)\nBuffer length: 4.840 sec\n"];
+"chassis" -> "rear_right_wheel"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.207 Hz\nMost recent transform: 1305.894 ( 0.006 sec old)\nBuffer length: 4.840 sec\n"];
+"front_steer_link" -> "front_wheel"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.000 Hz\nMost recent transform: 1305.881 ( 0.019 sec old)\nBuffer length: 4.820 sec\n"];
+"chassis" -> "left_brush"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.000 Hz\nMost recent transform: 1305.881 ( 0.019 sec old)\nBuffer length: 4.820 sec\n"];
+"chassis" -> "right_brush"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.000 Hz\nMost recent transform: 1305.881 ( 0.019 sec old)\nBuffer length: 4.820 sec\n"];
+"steering_column" -> "steering_wheel"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.000 Hz\nMost recent transform: 1305.881 ( 0.019 sec old)\nBuffer length: 4.820 sec\n"];
+"map" -> "odom"[label="Broadcaster: /amcl\nAverage rate: 10.213 Hz\nMost recent transform: 1306.811 ( -0.911 sec old)\nBuffer length: 4.700 sec\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1305.900"[ shape=plaintext ] ;
+ }->"map";
+}

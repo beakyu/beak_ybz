@@ -1,0 +1,8 @@
+prefix=/home/lda/catkin_ws/devel
+
+Name: my_sweeper
+Description: Description of my_sweeper
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

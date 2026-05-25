@@ -1,0 +1,19 @@
+<launch>
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find test_mrobot_description)/worlds/factory_v2.world"/>
+        <arg name="paused" value="false"/>
+        <arg name="use_sim_time" value="true"/>
+    </include>
+
+    <param name="robot_description" command="$(find xacro)/xacro $(find test_mrobot_description)/urdf/test_mrobot_chassis.xacro" />
+
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model industrial_sweeper -param robot_description -x 0 -y 0 -z 0.1"/>
+
+    <rosparam file="$(find sweeper_controller)/config/sweeper_control.yaml" command="load"/>
+
+    <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen"
+      args="joint_state_controller sweeper_controller"/>
+
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+</launch>

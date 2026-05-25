@@ -1,0 +1,13 @@
+global_costmap:
+  global_frame: map
+  robot_base_frame: base_footprint
+  update_frequency: 0.5  # 保持较低的更新频率
+  publish_frequency: 0.5
+  
+  # 关键：将全局代价地图分辨率降低，与原始静态地图解耦
+  resolution: 0.1  # 将 0.05 改为 0.1，栅格数量瞬间从1600万降到400万
+  
+  plugins:
+    - {name: static_layer,    type: "costmap_2d::StaticLayer"}
+    - {name: obstacle_layer,  type: "costmap_2d::VoxelLayer"}
+    - {name: inflation_layer, type: "costmap_2d::InflationLayer"}

@@ -1,0 +1,14 @@
+FullCoveragePathPlanner:
+  # 覆盖步长：建议设为车宽的 80%-90%
+  # 你的车宽是 1.0m，这里设为 0.8m 左右能保证扫地时不漏缝
+  robot_radius: 0.4 
+  tool_radius: 0.4
+  
+  # 算法设置
+  plan_number: 1               # 1 代表 Boustrophedon (弓字形) 算法
+  inter_grid_step_size: 0.05    # 网格精度，与代价地图 0.05 分辨率保持一致
+  
+  # 针对三轮车结构的优化
+  # 因为你的车转弯半径大（0.95m），通过增大这个值可以减少不必要的调头
+  robot_width: 1.0
+  robot_length: 1.8

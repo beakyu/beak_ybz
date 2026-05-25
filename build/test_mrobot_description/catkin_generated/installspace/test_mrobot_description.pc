@@ -1,0 +1,8 @@
+prefix=/home/lda/catkin_ws/install
+
+Name: test_mrobot_description
+Description: Description of test_mrobot_description
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: geometry_msgs nav_msgs rospy std_msgs tf urdf xacro
